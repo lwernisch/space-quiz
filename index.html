@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11142b">
+  <meta name="theme-color" content="#11142b" id="theme-color">
   <title>Orbit Quest — Space Exploration Quiz</title>
   <style>
     :root {
@@ -13,12 +13,90 @@
       color: #f7f5ff;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
+      --page-bg: #11142b;
       --muted: #c3c0d8;
       --line: rgba(255, 255, 255, .16);
       --lavender: #c7a6ff;
       --cyan: #7de8e2;
       --pink: #ff9ecb;
       --gold: #ffd578;
+      --space-glow-purple: rgba(116, 77, 196, .22);
+      --space-glow-cyan: rgba(31, 169, 183, .16);
+      --star-color: #fff;
+      --star-opacity: .7;
+      --star-shadow: 9vw 16vh 0 1px rgba(255,255,255,.55), 22vw 71vh 0 rgba(255,255,255,.8),
+        37vw 9vh 0 1px rgba(255,255,255,.5), 56vw 83vh 0 rgba(255,255,255,.7),
+        73vw 22vh 0 1px rgba(255,255,255,.65), 91vw 63vh 0 rgba(255,255,255,.6);
+      --shell-background: linear-gradient(145deg, rgba(35, 38, 73, .94), rgba(24, 27, 55, .96));
+      --shell-shadow: 0 24px 80px rgba(0, 0, 0, .35), inset 0 1px rgba(255,255,255,.08);
+      --score-border: rgba(255, 213, 120, .35);
+      --score-background: rgba(255, 213, 120, .08);
+      --progress-track: rgba(255,255,255,.12);
+      --card-background: rgba(10, 13, 35, .43);
+      --answer-border: rgba(255,255,255,.18);
+      --answer-color: #f7f5ff;
+      --answer-background: rgba(255,255,255,.045);
+      --answer-hover-background: rgba(199,166,255,.12);
+      --answer-letter-background: rgba(199,166,255,.13);
+      --correct-border: #54d6a4;
+      --correct-background: rgba(84,214,164,.14);
+      --correct-letter-color: #081e18;
+      --correct-letter-background: #54d6a4;
+      --incorrect-border: #ff779a;
+      --incorrect-background: rgba(255,119,154,.12);
+      --incorrect-letter-color: #31101c;
+      --incorrect-letter-background: #ff9bb4;
+      --feedback-good: #79e7b8;
+      --feedback-bad: #ffabc0;
+      --button-color: #17142a;
+      --button-background: linear-gradient(105deg, #c8a9ff, #82e9df);
+      --result-border: rgba(255,213,120,.35);
+      --result-background: linear-gradient(145deg, rgba(255,213,120,.18), rgba(199,166,255,.18));
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      background: #f4f2ff;
+      color: #1a1532;
+      --page-bg: #f4f2ff;
+      --muted: #514d69;
+      --line: rgba(35, 25, 70, .2);
+      --lavender: #6041a8;
+      --cyan: #006b70;
+      --pink: #953c69;
+      --gold: #785500;
+      --space-glow-purple: rgba(146, 111, 226, .18);
+      --space-glow-cyan: rgba(45, 170, 172, .13);
+      --star-color: #55458c;
+      --star-opacity: .55;
+      --star-shadow: 9vw 16vh 0 1px rgba(85,69,140,.42), 22vw 71vh 0 rgba(85,69,140,.58),
+        37vw 9vh 0 1px rgba(85,69,140,.4), 56vw 83vh 0 rgba(85,69,140,.5),
+        73vw 22vh 0 1px rgba(85,69,140,.48), 91vw 63vh 0 rgba(85,69,140,.45);
+      --shell-background: linear-gradient(145deg, rgba(255,255,255,.97), rgba(247,245,255,.98));
+      --shell-shadow: 0 24px 80px rgba(33, 25, 67, .14), inset 0 1px rgba(255,255,255,.9);
+      --score-border: rgba(120, 85, 0, .34);
+      --score-background: rgba(255, 213, 120, .2);
+      --progress-track: rgba(35, 25, 70, .14);
+      --card-background: rgba(238, 235, 250, .72);
+      --answer-border: rgba(35, 25, 70, .22);
+      --answer-color: #1a1532;
+      --answer-background: rgba(255,255,255,.72);
+      --answer-hover-background: rgba(96,65,168,.1);
+      --answer-letter-background: rgba(96,65,168,.12);
+      --correct-border: #187446;
+      --correct-background: rgba(42,158,99,.13);
+      --correct-letter-color: #103c28;
+      --correct-letter-background: #b5ebca;
+      --incorrect-border: #b42346;
+      --incorrect-background: rgba(196,35,74,.1);
+      --incorrect-letter-color: #641329;
+      --incorrect-letter-background: #ffc1ce;
+      --feedback-good: #17643e;
+      --feedback-bad: #9e1d3b;
+      --button-color: #17142a;
+      --button-background: linear-gradient(105deg, #c8a9ff, #82e9df);
+      --result-border: rgba(120,85,0,.32);
+      --result-background: linear-gradient(145deg, rgba(255,213,120,.22), rgba(199,166,255,.16));
     }
 
     * { box-sizing: border-box; }
@@ -32,9 +110,9 @@
       place-items: center;
       overflow-x: hidden;
       background:
-        radial-gradient(ellipse at 12% 18%, rgba(116, 77, 196, .22), transparent 34%),
-        radial-gradient(ellipse at 88% 82%, rgba(31, 169, 183, .16), transparent 32%),
-        #11142b;
+        radial-gradient(ellipse at 12% 18%, var(--space-glow-purple), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, var(--space-glow-cyan), transparent 32%),
+        var(--page-bg);
     }
 
     body::before,
@@ -44,11 +122,9 @@
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: #fff;
-      box-shadow: 9vw 16vh 0 1px rgba(255,255,255,.55), 22vw 71vh 0 rgba(255,255,255,.8),
-        37vw 9vh 0 1px rgba(255,255,255,.5), 56vw 83vh 0 rgba(255,255,255,.7),
-        73vw 22vh 0 1px rgba(255,255,255,.65), 91vw 63vh 0 rgba(255,255,255,.6);
-      opacity: .7;
+      background: var(--star-color);
+      box-shadow: var(--star-shadow);
+      opacity: var(--star-opacity);
       pointer-events: none;
     }
 
@@ -63,17 +139,24 @@
       padding: clamp(24px, 5vw, 48px);
       border: 1px solid var(--line);
       border-radius: 28px;
-      background: linear-gradient(145deg, rgba(35, 38, 73, .94), rgba(24, 27, 55, .96));
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .35), inset 0 1px rgba(255,255,255,.08);
+      background: var(--shell-background);
+      box-shadow: var(--shell-shadow);
       backdrop-filter: blur(14px);
     }
 
     .topline {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 32px;
+    }
+
+    .topline-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .brand {
@@ -94,10 +177,10 @@
       align-items: center;
       gap: 8px;
       padding: 9px 14px;
-      border: 1px solid rgba(255, 213, 120, .35);
+      border: 1px solid var(--score-border);
       border-radius: 999px;
       color: var(--gold);
-      background: rgba(255, 213, 120, .08);
+      background: var(--score-background);
       font-size: .9rem;
       font-weight: 750;
       white-space: nowrap;
@@ -146,11 +229,11 @@
       overflow: hidden;
       border: 0;
       border-radius: 999px;
-      background: rgba(255,255,255,.12);
+      background: var(--progress-track);
       accent-color: var(--lavender);
     }
 
-    progress::-webkit-progress-bar { background: rgba(255,255,255,.12); border-radius: 999px; }
+    progress::-webkit-progress-bar { background: var(--progress-track); border-radius: 999px; }
     progress::-webkit-progress-value {
       border-radius: 999px;
       background: linear-gradient(90deg, #a886ff, #65e1db);
@@ -166,7 +249,7 @@
       padding: clamp(20px, 4vw, 30px);
       border: 1px solid var(--line);
       border-radius: 20px;
-      background: rgba(10, 13, 35, .43);
+      background: var(--card-background);
     }
 
     .question-number {
@@ -197,10 +280,10 @@
       width: 100%;
       min-height: 58px;
       padding: 13px 16px;
-      border: 1px solid rgba(255,255,255,.18);
+      border: 1px solid var(--answer-border);
       border-radius: 14px;
-      color: #f7f5ff;
-      background: rgba(255,255,255,.045);
+      color: var(--answer-color);
+      background: var(--answer-background);
       text-align: left;
       cursor: pointer;
       transition: transform .18s ease, border-color .18s ease, background .18s ease;
@@ -209,15 +292,31 @@
     .answer:hover:not(:disabled) {
       transform: translateY(-2px);
       border-color: var(--lavender);
-      background: rgba(199,166,255,.12);
+      background: var(--answer-hover-background);
     }
 
-    .answer:focus-visible, .next-button:focus-visible, .restart-button:focus-visible {
+    .answer:focus-visible, .next-button:focus-visible, .restart-button:focus-visible, .theme-button:focus-visible {
       outline: 3px solid var(--gold);
       outline-offset: 3px;
     }
 
     .answer:disabled { cursor: default; }
+
+    .theme-button {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .theme-button:hover {
+      border-color: var(--lavender);
+      color: var(--lavender);
+    }
 
     .answer-letter {
       display: grid;
@@ -227,24 +326,24 @@
       place-items: center;
       border-radius: 9px;
       color: var(--lavender);
-      background: rgba(199,166,255,.13);
+      background: var(--answer-letter-background);
       font-size: .83rem;
       font-weight: 800;
     }
 
     .answer.correct {
-      border-color: #54d6a4;
-      background: rgba(84,214,164,.14);
+      border-color: var(--correct-border);
+      background: var(--correct-background);
       animation: pop .42s ease both;
     }
-    .answer.correct .answer-letter { color: #081e18; background: #54d6a4; }
+    .answer.correct .answer-letter { color: var(--correct-letter-color); background: var(--correct-letter-background); }
 
     .answer.incorrect {
-      border-color: #ff779a;
-      background: rgba(255,119,154,.12);
+      border-color: var(--incorrect-border);
+      background: var(--incorrect-background);
       animation: shake .38s ease both;
     }
-    .answer.incorrect .answer-letter { color: #31101c; background: #ff9bb4; }
+    .answer.incorrect .answer-letter { color: var(--incorrect-letter-color); background: var(--incorrect-letter-background); }
 
     .feedback {
       min-height: 29px;
@@ -253,8 +352,8 @@
       font-size: .95rem;
       line-height: 1.5;
     }
-    .feedback.good { color: #79e7b8; }
-    .feedback.bad { color: #ffabc0; }
+    .feedback.good { color: var(--feedback-good); }
+    .feedback.bad { color: var(--feedback-bad); }
 
     .controls {
       display: flex;
@@ -271,8 +370,8 @@
       padding: 0 20px;
       border: 0;
       border-radius: 13px;
-      color: #17142a;
-      background: linear-gradient(105deg, #c8a9ff, #82e9df);
+      color: var(--button-color);
+      background: var(--button-background);
       font-weight: 850;
       cursor: pointer;
       transition: transform .18s ease, filter .18s ease;
@@ -288,9 +387,9 @@
       height: 104px;
       margin: 4px auto 24px;
       place-items: center;
-      border: 1px solid rgba(255,213,120,.35);
+      border: 1px solid var(--result-border);
       border-radius: 32px;
-      background: linear-gradient(145deg, rgba(255,213,120,.18), rgba(199,166,255,.18));
+      background: var(--result-background);
       font-size: 3.4rem;
       transform: rotate(-5deg);
     }
@@ -362,9 +461,12 @@
   <main class="shell" aria-labelledby="page-title">
     <header class="topline">
       <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Orbit Quest</div>
-      <div class="score-pill" aria-label="Score">
-        <span aria-hidden="true">✧</span>
-        <span id="score">0</span><span> / 10</span>
+      <div class="topline-controls">
+        <button class="theme-button" id="theme-button" type="button"></button>
+        <div class="score-pill" aria-label="Score">
+          <span aria-hidden="true">✧</span>
+          <span id="score">0</span><span> / 10</span>
+        </div>
       </div>
     </header>
 
@@ -478,9 +580,30 @@
     const progress = document.querySelector("#progress");
     const progressText = document.querySelector("#progress-text");
     const progressCount = document.querySelector("#progress-count");
+    const themeButton = document.querySelector("#theme-button");
+    const themeColor = document.querySelector("#theme-color");
+    const preferredColorScheme = window.matchMedia("(prefers-color-scheme: light)");
     let currentQuestion = 0;
     let score = 0;
     let answered = false;
+    let hasThemeOverride = false;
+
+    function setTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.dataset.theme = theme;
+      themeButton.textContent = isLight ? "☾ Dark" : "☼ Light";
+      themeButton.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} theme`);
+      themeColor.content = isLight ? "#f4f2ff" : "#11142b";
+    }
+
+    setTheme(preferredColorScheme.matches ? "light" : "dark");
+    preferredColorScheme.addEventListener("change", event => {
+      if (!hasThemeOverride) setTheme(event.matches ? "light" : "dark");
+    });
+    themeButton.addEventListener("click", () => {
+      hasThemeOverride = true;
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
 
     function renderQuestion() {
       const item = questions[currentQuestion];
